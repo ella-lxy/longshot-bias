@@ -1,0 +1,4 @@
+horizon,verified_parents,no_usable_checkpoint,partial_vectors,any_incomplete_vector,complete_vectors,proven_no_longshot,unknown_no_observed_longshot,contributing_longshot_parents,parents_window_failure,parents_not_created,parents_no_recent_trade,parents_conflicting_second
+12,272,39,219,258,14,0,89,183,1,0,257,9
+24,272,55,190,245,27,0,113,159,1,0,241,4
+48,272,134,131,265,7,0,182,90,1,23,240,1

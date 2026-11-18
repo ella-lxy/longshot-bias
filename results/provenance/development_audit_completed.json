@@ -1,0 +1,10 @@
+{
+  "completed_at_utc": "2026-11-14T21:36:19.268173+00:00",
+  "evaluation_returns_read": false,
+  "original_H1_freeze_sha256": "8892a688dbd401004299ad64ba2bf882401edef32b5942c5f5baf081c52dcf24",
+  "audit_sha256": "d61e147519c2859d75166e00cbe1fbb72e2997c0af12291493ca761c5f1776bd",
+  "candidate_table_sha256": "2f9a208082dfaa1cc660090d62acdc80c9a4da01640278f0f19bb5ee8857e073",
+  "source_disagreements": 328,
+  "matched_event_count": 59,
+  "complete_matched_count": 0
+}

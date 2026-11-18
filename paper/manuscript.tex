@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{amsmath,booktabs,graphicx,caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{12pt}
+\setlength{\intextsep}{10pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\pp}{\text{ percentage points}}
+
+\title{\vspace{-1cm}Longshot Calibration and Trading Returns\\in Polymarket Temperature Markets}
+\author{Ella Li}
+\date{November 2026}
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+\begin{abstract}
+\noindent We examine whether low-probability contracts in Polymarket daily-temperature markets are systematically overpriced, and whether that pattern can be used in a trading strategy. We reconstruct outcomes for 931 Weather Underground events across 150 dates and 11 US cities. In an exploratory sample, we compare twelve combinations of price ranges and forecast horizons, then fix a rule for buying NO against YES contracts priced below 10\% at 24 hours before the end of the observation day. We also evaluate a second rule, motivated by earlier price-transition analysis, that buys YES after a contract crosses above 10\%. In separate retrospective validation and replication periods, the first strategy earns conditional gross returns of 0.77\% and $-1.57$\%; the second earns $-54.68$\% and $-25.53$\%. All primary confidence intervals include zero. Missing price observations, sensitivity to event composition, and the absence of historical executable quotes limit what these backtests establish. We find no persistent profitable signal under the specified rules, and show why observed calibration errors cannot be treated as trading profits.
+\end{abstract}
+\vspace{0.5em}
+\noindent\textbf{Keywords:} prediction markets; favorite--longshot bias; calibration; backtesting; missing data
+
+\section{Introduction}
+Prediction-market contracts pay a fixed amount when a specified event occurs. Their prices are therefore often used as forecasts of the probability of that event, but this interpretation depends on market structure and traders' preferences \citep{wolfers2004,manski2006}. A price of five cents for a YES contract, for example, does not establish that its true probability is exactly 5\%. It gives us a market price that we can compare with outcomes across many similar contracts.
+
+One well-studied deviation from calibration is the favorite--longshot bias. In betting markets, low-probability outcomes often attract prices or bets that are too high relative to how often they occur \citep{snowberg2010}. Evidence from prediction markets also suggests that calibration changes with the time remaining before an event is resolved. \citet{page2013} find greater longshot overpricing at longer horizons in their Intrade sample, while prices closer to expiration tend to be better calibrated. These findings make the choice of both probability range and forecast horizon important.
+
+Recent research has brought the question to Polymarket. Across categories, \citet{cardozo2026} document longshot losses but show that the estimated pattern can change considerably when related contracts are grouped by parent event instead of counted separately. Within weather markets, \citet{qiu2026} study bias over time before the realized daily temperature peak and examine hypothetical buy-NO returns. Their results make daily-temperature markets a useful setting, but they do not imply that a particular low-price trading rule will remain profitable in another sample. The time reference, source rules, and availability of trading prices all affect what can be measured.
+
+This project began with a narrower question: \emph{at what price ranges and forecast horizons do temperature longshots appear most overpriced?} The first analysis compared the realized frequencies of different low-priced outcomes with their historical prices. The second question was: \emph{would buying NO against the selected outcomes have made money?} These questions need separate answers. A group can be miscalibrated on average without offering an executable trade after spreads, transaction costs, and minimum order sizes. As \citet{novymarx2016} emphasize in a different asset-market setting, a gross return pattern need not survive trading costs.
+
+The analysis has two stages. The first uses development observations to compare twelve candidate longshot groups and select one rule using a fixed minimum-support criterion. An additional hypothesis about upward price crossings came from earlier exploratory work; it is retained as a secondary strategy rather than presented as an independent prediction made before looking at any data. The second stage applies both rules unchanged to separate retrospective validation and replication observations. This distinction matters because comparing several specifications and reporting only the winner can overstate the evidence for an anomaly \citep{harvey2016}.
+
+The principal result is that the development pattern does not generalize reliably. The selected NO strategy makes a small gross gain in validation but loses in replication; its validation gain is eliminated by a one-cent-per-share hypothetical cost. The upward-crossing YES strategy has negative simulated returns in both evaluation periods. Our interpretation remains limited by the fact that not all contracts have recent historical trade records, and those that do provide historical prints rather than available asks. The study is a retrospective test of two specified rules, not evidence that no profitable strategy can exist.
+
+\section{Related research}
+Two distinctions in the literature guide our measurement choices. First, a market-price error and a realized return are not interchangeable. \citet{manski2006} cautions against treating equilibrium prices as direct measures of the distribution of beliefs. For empirical work, calibration can still be studied by comparing prices with frequencies of realized outcomes, as in \citet{page2013}. But observing that a YES group wins less often than its average price suggests does not establish the obtainable return to buying NO. A purchase requires the opposite-side price at a decision time, and the entry cost matters for the size of any profit.
+
+Second, the unit of observation is consequential. A temperature event has several mutually exclusive YES buckets, with only one winner. Weighting every bucket equally gives more influence to events with more qualifying outcomes or better recorded prices. \citet{cardozo2026} show that contract-level and parent-event aggregation can yield materially different longshot-return estimates on Polymarket. We use equal-parent weighting for the main calibration statistic and report equal-contract weighting as a sensitivity. Our portfolios, in contrast, are evaluated using invested capital, which is a third weighting scheme.
+
+The closest weather-market comparison is \citet{qiu2026}. Their analysis measures horizons relative to the realized daily temperature peak and aggregates trades over windows. We instead use fixed checkpoints before station-local midnight and the last sufficiently recent observed trade before each checkpoint. The difference is substantive: our information time is specified before the weather outcome is known, but our records are often incomplete at that time. The following sections treat this price-coverage problem as part of the empirical result, rather than assuming complete historical observations.
+
+\section{Data}
+\subsection{Market sample and outcome verification}
+The parent event is one day's maximum-temperature question at a specified weather station. Each parent has a set of mutually exclusive temperature buckets; each bucket is represented by a binary YES contract. The sample was constructed by selecting 150 dates within calendar-month strata from December 2025 through August 2026, then retaining all structurally eligible US Weather Underground parent events on those dates. The date draw was made independently of the strategies' measured returns. In total, 1,271 candidates were attempted and 931 were verified, containing 9,443 YES buckets across 11 cities. Table \ref{tab:sample} shows the partition sizes.
+
+\begin{table}[H]
+\centering
+\caption{Historical sample and verification}
+\label{tab:sample}
+\begin{tabular}{lrrr}
+\toprule
+Partition & Candidates & Verified parents & Dates \\
+\midrule
+Development & 370 & 272 & 68 \\
+Previously inspected dates, set aside & 44 & 31 & 4 \\
+Validation (April--May) & 351 & 252 & 32 \\
+Replication (June--August) & 506 & 376 & 46 \\
+\midrule
+Total & 1,271 & 931 & 150 \\
+\bottomrule
+\end{tabular}
+\caption*{\emph{Notes:} Dates, rather than individual contracts, define partitions; all same-date events remain together. Development ends March 31, 2026. The four previously inspected dates are excluded from the evaluation.}
+\end{table}
+
+Outcomes were checked against each market's named Weather Underground station, date, and resolution rule before comparison with Polymarket's reported settlement. The verification procedure required one unambiguous winning bucket and a complete, nonoverlapping bucket set. For markets with generic daily-maximum rules, the observation table and daily summary had to imply the same bucket. Where the rules explicitly specified the Daily Observations table, that table was used. The 340 exclusions were retained in the audit: 328 table/summary disagreements, six unavailable pages, four disagreements between the reconstructed winner and the platform outcome, and two incomplete day-edge records. We did not select whichever weather value agreed with the platform.
+
+The verification requirement is conservative, but it also changes the population available for analysis. In particular, the frequency of table/summary disagreement differs across cities and source-rule periods. The current archived page also does not prove what revisions were public at the market's original settlement. The earlier 147-event METAR sample was used in preliminary exploration, but it is not pooled into the Weather Underground evaluation. NOAA markets are omitted because their original hourly tables could not be verified with the same procedure.
+
+\subsection{Checkpoint prices}
+We take station-local midnight at the end of the named observation date as a fixed reference. The three candidate forecast horizons are 48, 24, and 12 hours before that time. For each contract, its checkpoint price is the most recent historical trade strictly before the checkpoint, provided it occurred within the preceding 30 minutes and that window was fully retrieved. Conflicting trades in the last observed second are treated as missing. This is not the same as a closing price or as the price at which a new order would necessarily have executed.
+
+Older archived price histories often consist of three-hour aggregates. We do not substitute those aggregates for a contemporaneous checkpoint price. Historical transaction records sometimes provide sufficiently recent YES observations to identify a longshot signal but lack a corresponding recent NO trade record. For those cases the signal is counted, while the hypothetical entry is omitted. A missing recent trade is not evidence that the market was closed or impossible to trade.
+
+\section{Methodology}
+\subsection{Measuring the longshot bias}
+For contract $i$ in event $e$, let $p_{ei}$ denote the historical YES price and let $y_{ei}$ equal one if that bucket won and zero otherwise. The calibration residual is
+\begin{equation}
+ r_{ei}=y_{ei}-p_{ei}.
+\end{equation}
+A negative average residual means that, among the observed contracts in the group, YES outcomes occurred less often than their prices implied. Let $L_e$ contain the qualifying contracts observed in parent event $e$ and $n_e=|L_e|$. The primary statistic is
+\begin{equation}
+ R=\frac{1}{E}\sum_{e:n_e>0}\frac{1}{n_e}\sum_{i\in L_e}(y_{ei}-p_{ei}),
+ \label{eq:residual}
+\end{equation}
+where $E$ is the number of contributing parent events. Parents without observed qualifying contracts are not assigned a zero residual. We also calculate an equal-contract mean as a sensitivity; this gives events with more observed qualifying buckets greater influence.
+
+For economic ranking within the development sample, we use
+\begin{equation}
+ S=\frac{1}{E}\sum_{e:n_e>0}\frac{1}{n_e}\sum_{i\in L_e}\frac{p_{ei}-y_{ei}}{1-p_{ei}}.
+ \label{eq:index}
+\end{equation}
+If NO could always be purchased for exactly $1-p_{ei}$, this expression would equal the gross return of a hypothetical portfolio allocating the same budget to every parent and dividing it evenly across qualifying contracts. This is an \emph{ex-post index}, not an independently observed NO purchase return. Actual entry prices, unfilled positions, and transaction costs can break that identity.
+
+\subsection{Exploratory selection and the two rules}
+For H1, the development analysis compared three checkpoints (48, 24, and 12 hours) across the disjoint YES price ranges below 1\%, 1--5\%, and 5--10\%, together with the all-below-10\% benchmark. The 5--10\% comparison was partly motivated by earlier inspected results, so it is exploratory. A candidate was eligible only if it had at least 30 dates, 100 parent events, three regions, and five winning YES contracts occurring on at least three dates. Among eligible candidates with a positive $S$, we selected the largest index. These cutoffs restrict visibly sparse estimates; they are not a formal statistical power calculation.
+
+The selected H1 rule buys NO against YES contracts priced below 10\% at the 24-hour checkpoint. The seemingly more attractive 24-hour 5--10\% group had an index of 3.412\%, compared with 1.104\% for the selected benchmark, but only 67 parents and three YES winners; it failed the minimum-support requirements. The selected group contained 468 qualifying contracts in 159 parents across 60 development dates, with nine YES winners. Its equal-parent residual was $-1.037$ percentage points. The development 95\% interval, $[-2.014,\,0.167]$ percentage points, includes zero and is not adjusted for selection among candidates. We do not treat selection as evidence that an edge exists.
+
+H2 was motivated by earlier exploratory work following contracts as they entered or exited the longshot category. It buys YES at 12 hours when the \emph{same} contract was below 10\% at 24 hours and at or above 10\% at 12 hours. Earlier inspected observations gave negative gross results for this strategy. The direction and thresholds were nevertheless held fixed in the new retrospective evaluation. H2 is an exploratory secondary hypothesis, not an independently preregistered one.
+
+\subsection{Portfolio accounting and inference}
+The H1 simulation assigns at most \$100 per parent, divided among the observed qualifying contracts \emph{before} considering the availability of NO entry prices. If an entry price is missing, its earmarked capital remains in cash. H2 applies the same per-parent limit to qualifying YES crossings. The two strategies have separate portfolios and a \$5,000 outstanding-capital limit each. The simulation assumes fractional shares and, conditionally, that the last historical trade price could be used as the entry price. This does not establish order-book depth, a valid ask, minimum lot size, historical fee, or an actual fill.
+
+For a hypothetical stake $c_i$ at entry price $a_i$, the number of shares is $q_i=c_i/a_i$. A NO share pays $1-y_i$; a YES share pays $y_i$. Summing trade payoffs, portfolio gross return is
+\begin{equation}
+ \mathrm{ROI}=\frac{\sum_i q_i(z_i-a_i)}{\sum_i c_i},\qquad
+ z_i=\begin{cases}1-y_i&\text{H1 (NO)},\\y_i&\text{H2 (YES)}.\end{cases}
+\end{equation}
+We report costs of 0, 0.5, 1, and 2 cents per share as \emph{assumptions}, not verified historical fees. Primary uncertainty intervals resample two-calendar-day blocks, keeping all cities, parents, and contracts on a date together; seven-day blocks provide a sensitivity. These intervals describe variation in the observed simulation, not uncertainty from missing prices or execution.
+
+\section{Results}
+\subsection{Development sensitivity}
+The development signal was sensitive to which contracts had recent trades. At 24 hours, 55 of the 272 verified parents had no usable YES price, 190 had incomplete bucket-price vectors, and only 27 had complete vectors. Among the 159 parents with observed longshots, the 27 complete-vector parents had a residual of $+0.948$ percentage points, while the 132 contributing incomplete-vector parents had a residual of $-1.443$ points. Together they produce the selected $-1.037$-point mean. Restricting the sample changes the set of events and their observed winners; it does not tell us what the missing prices would have been.
+
+The horizon comparison is also affected by different coverage. Restricting to the 59 development parents with observed longshots at all three horizons gives residuals of $+0.505$, $-1.739$, and $+0.322$ percentage points at 48, 24, and 12 hours, respectively. The 24-hour point remains negative on this matched event set, although the qualifying contracts within an event can still change with time. No parent has a complete observed price vector at all three horizons.
+
+\subsection{Retrospective validation and replication}
+Table \ref{tab:returns} reports the two frozen trading rules. The selection sample ends in March 2026. Validation covers April--May and replication June--August; four previously inspected dates are set aside. These are new retrospective analyses, not an untouched prospective trading experiment, because later observations and published studies had already motivated the research questions.
+
+\begin{table}[H]
+\centering
+\caption{Conditional gross trading results, by evaluation period}
+\label{tab:returns}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Rule & Period & Signals & Entry proxies & Gross ROI & 95\% interval \\
+\midrule
+H1 (buy NO) & Validation & 322 & 179 & $+0.77\%$ & $[-2.31,\ 2.84]\%$ \\
+ & Replication & 188 & 102 & $-1.57\%$ & $[-6.93,\ 3.16]\%$ \\
+H2 (buy YES) & Validation & 15 & 15 & $-54.68\%$ & $[-100.00,\ 7.35]\%$ \\
+ & Replication & 20 & 20 & $-25.53\%$ & $[-100.00,\ 113.43]\%$ \\
+\bottomrule
+\end{tabular}
+\caption*{\emph{Notes:} Entries are hypothetical purchases at independently retrieved recent historical trade prices; none is a verified executable quote. Intervals use two-calendar-day blocks. ROI divides gross PnL by invested principal, not total earmarked capital or a time-weighted bankroll.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.82\linewidth]{figures/h1_returns.pdf}
+\caption{H1 gross return estimates in the two evaluation periods. Dots show returns on invested capital and bars show two-calendar-day-block 95\% intervals. The zero line indicates no gross profit.}
+\label{fig:h1}
+\end{figure}
+
+H1 earns \$49.92 on \$6,511.27 invested in validation (0.77\%), then loses \$88.77 on \$5,647.86 invested in replication ($-1.57$\%). The calibration result changes direction as well: the equal-parent residual is $-0.909$ percentage points in validation but $+1.129$ points in replication. H1's small validation return is especially fragile to costs. Charging a hypothetical one cent per share changes validation PnL from \$49.92 to $-\$17.25$. Neither period's primary uncertainty interval excludes zero.
+
+Not all H1 signals have an observable NO-side entry price. In validation, 322 signals yield 179 usable trade-price proxies; in replication, 188 signals yield 102. The missing entries are not assigned hypothetical complementary NO prices, and their allocated capital remains uninvested. Figure \ref{fig:coverage} illustrates the difference between a contract meeting the signal rule and one meeting the stricter entry-price requirement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.78\linewidth]{figures/h1_price_coverage.pdf}
+\caption{H1 signals with and without a qualifying recent NO trade record. The grey segment counts observed entry proxies; light grey counts signals with no usable entry proxy. Missing trade records do not establish an absence of tradable quotes.}
+\label{fig:coverage}
+\end{figure}
+
+H2 loses \$820.18 on \$1,500 in validation and \$485.06 on \$1,900 in replication. Only three of fifteen validation signals, and two of twenty replication signals, eventually have winning YES outcomes. Unlike H1, all observed H2 signals have an entry proxy in these periods. However, that is not proof that the signals were actionable: the historical YES trade price could have occurred before the full crossing signal was observable. To ask whether crossing conveys information beyond the current price, the study also sought non-crossing contracts at similar current prices in the same city and date. There is only one match in each period, too few for a meaningful comparison. Thus the poor simulated performance of the H2 rule is clearer than the reason for that performance.
+
+\section{Discussion}
+The results illustrate two practical problems in studying a pricing anomaly. The first is \emph{selection}. An apparent residual depends on which parents have observed prices and which qualifying buckets are represented. Our development complete-vector restriction reverses the sign of the residual, and the validation-to-replication comparison also changes sign. There is no way to infer the unobserved prices solely from these contrasts. Even when the number of externally verified weather outcomes is relatively large, the useful price-covered sample may be much smaller and unevenly distributed.
+
+The second problem is \emph{implementation}. The economic selection index uses the theoretical complement $1-p$, while the simulated portfolio uses independently observed prices for the side being purchased. Neither provides a contemporaneous order-book ask or depth at the moment after the signal has been established. The observed trades may have occurred earlier in the 30-minute window, and minimum sizes and actual historical fees are not verified. A return estimated from historical trade prints is therefore conditional on an execution assumption. It would be misleading to call these figures realized net profits.
+
+The findings do not show that longshot bias is absent from Polymarket. The broader work of \citet{cardozo2026} reports return patterns that depend on grouping and category; \citet{qiu2026} reports weather-market patterns at different timing references. Our analysis asks a more limited question about two particular trading rules, a date-stratified US weather sample, and strict checkpoint price coverage. We cannot use the resulting estimates to distinguish trader attention, liquidity, information arrival, or any other behavioral mechanism. Likewise, the small H2 matched-control sample does not identify an independent price-crossing effect.
+
+\section{Conclusion}
+We used historical weather events to select a low-price group that appeared overpriced, then tested an unchanged NO strategy in two separate retrospective periods. The strategy earned a small conditional gross profit in the first period but lost money in the second, and its initial gain disappeared under a modest assumed cost. A secondary YES strategy based on upward price crossings produced large negative conditional returns in both periods, though the number of observations was small. The study therefore does not establish a dependable profitable strategy under either specified rule.
+
+The main lesson is methodological: calibration, hypothetical NO returns at complementary prices, and portfolio returns at observed historical trade prices are different quantities. Keeping them separate makes the negative and inconclusive findings interpretable. A future execution-aware test would need prospectively collected order books and a predeclared trading rule; adding more historical outcomes alone would not remove the present price and execution limitations.
+
+\input{references_list.tex}
+\end{document}

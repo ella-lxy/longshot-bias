@@ -1,0 +1,3 @@
+partition,targets,matched,mean_residual_contrast,mean_proxy_ROI_contrast
+retrospective_replication,20,1,-0.0018867508000000033,0.0
+retrospective_validation,15,1,-0.987700049,-3.8840219004521024

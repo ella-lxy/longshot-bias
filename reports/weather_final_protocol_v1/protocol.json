@@ -1,0 +1,163 @@
+{
+  "version": "weather_final_protocol_v1",
+  "frozen_at_utc": "2026-11-14T20:13:41.188261+00:00",
+  "sample_file": "frozen_parent_partitions.csv",
+  "sample_sha256": "2eba1d293c0ee4ff42ff3b56c12876b5c9e7799d5aa08b970e10ff491027eef9",
+  "candidate_grid": [
+    {
+      "candidate_id": "H1_48h_all_below_10pct",
+      "horizon_hours": 48,
+      "band": "all_below_10pct",
+      "lower": 0,
+      "upper": 0.1,
+      "side": "BUY_NO",
+      "tie_order": 0
+    },
+    {
+      "candidate_id": "H1_48h_below_1pct",
+      "horizon_hours": 48,
+      "band": "below_1pct",
+      "lower": 0,
+      "upper": 0.01,
+      "side": "BUY_NO",
+      "tie_order": 1
+    },
+    {
+      "candidate_id": "H1_48h_1_to_5pct",
+      "horizon_hours": 48,
+      "band": "1_to_5pct",
+      "lower": 0.01,
+      "upper": 0.05,
+      "side": "BUY_NO",
+      "tie_order": 2
+    },
+    {
+      "candidate_id": "H1_48h_5_to_10pct",
+      "horizon_hours": 48,
+      "band": "5_to_10pct",
+      "lower": 0.05,
+      "upper": 0.1,
+      "side": "BUY_NO",
+      "tie_order": 3
+    },
+    {
+      "candidate_id": "H1_24h_all_below_10pct",
+      "horizon_hours": 24,
+      "band": "all_below_10pct",
+      "lower": 0,
+      "upper": 0.1,
+      "side": "BUY_NO",
+      "tie_order": 4
+    },
+    {
+      "candidate_id": "H1_24h_below_1pct",
+      "horizon_hours": 24,
+      "band": "below_1pct",
+      "lower": 0,
+      "upper": 0.01,
+      "side": "BUY_NO",
+      "tie_order": 5
+    },
+    {
+      "candidate_id": "H1_24h_1_to_5pct",
+      "horizon_hours": 24,
+      "band": "1_to_5pct",
+      "lower": 0.01,
+      "upper": 0.05,
+      "side": "BUY_NO",
+      "tie_order": 6
+    },
+    {
+      "candidate_id": "H1_24h_5_to_10pct",
+      "horizon_hours": 24,
+      "band": "5_to_10pct",
+      "lower": 0.05,
+      "upper": 0.1,
+      "side": "BUY_NO",
+      "tie_order": 7
+    },
+    {
+      "candidate_id": "H1_12h_all_below_10pct",
+      "horizon_hours": 12,
+      "band": "all_below_10pct",
+      "lower": 0,
+      "upper": 0.1,
+      "side": "BUY_NO",
+      "tie_order": 8
+    },
+    {
+      "candidate_id": "H1_12h_below_1pct",
+      "horizon_hours": 12,
+      "band": "below_1pct",
+      "lower": 0,
+      "upper": 0.01,
+      "side": "BUY_NO",
+      "tie_order": 9
+    },
+    {
+      "candidate_id": "H1_12h_1_to_5pct",
+      "horizon_hours": 12,
+      "band": "1_to_5pct",
+      "lower": 0.01,
+      "upper": 0.05,
+      "side": "BUY_NO",
+      "tie_order": 10
+    },
+    {
+      "candidate_id": "H1_12h_5_to_10pct",
+      "horizon_hours": 12,
+      "band": "5_to_10pct",
+      "lower": 0.05,
+      "upper": 0.1,
+      "side": "BUY_NO",
+      "tie_order": 11
+    }
+  ],
+  "horizons": [
+    48,
+    24,
+    12
+  ],
+  "primary_clock": "station-local midnight after named observation date",
+  "development_end": "2026-03-31",
+  "validation_end": "2026-05-31",
+  "H1_selection_status": "pending_development_measurement_and_support",
+  "H1_selection": {
+    "price_measure": "last YES trade strictly before checkpoint; age <=1800 seconds; fully retrieved window; same-second conflicting prices excluded",
+    "minimum_dates": 30,
+    "minimum_parents": 100,
+    "minimum_regions": 3,
+    "minimum_YES_winners": 5,
+    "minimum_winner_dates": 3,
+    "ranking": "maximum equal-parent mean((p-y)/(1-p)) among supported candidates; must be positive; fixed tie_order; no p-value/validation selection",
+    "no_supported_candidate": "freeze no_candidate_selected; no relaxation or alternate strategy"
+  },
+  "H2": {
+    "prior_horizon": 24,
+    "entry_horizon": 12,
+    "prior_price_lt": 0.1,
+    "current_price_ge": 0.1,
+    "side": "BUY_YES",
+    "thresholds_frozen": true
+  },
+  "coarse_archives": "separate lagged calibration features, not exact checkpoint prices or execution",
+  "bootstrap": {
+    "seed": 20261114,
+    "draws": 5000,
+    "primary_calendar_block_days": 2,
+    "sensitivity_calendar_block_days": 7
+  },
+  "minimum_evaluation_dates_for_confirmatory_claim": 40,
+  "capital": {
+    "parent_dollars": 100,
+    "outstanding_strategy_dollars": 5000,
+    "no_reallocation_after_skips": true
+  },
+  "cost_cents_per_share": [
+    0,
+    0.5,
+    1,
+    2
+  ],
+  "no_new_primary_hypotheses": true
+}

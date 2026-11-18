@@ -1,0 +1,11 @@
+{
+  "frozen_at_utc": "2026-11-14T20:23:57.077333+00:00",
+  "selected_candidate": "H1_24h_all_below_10pct",
+  "status": "selected_development_only",
+  "development_parents_attempted": 272,
+  "candidate_table_sha256": "e24415a68ec82854509b67ff52f82b046fed0980ee8857b6a31fcc6090c06d1d",
+  "observations_sha256": "2370fe35c05fe0226af43dec0d45495f5761cb5477faeda2f97822ec72bc4052",
+  "protocol_sha256": "28373ee337c7fa765be2aadddd97dffd416c483558a23df9b7732c4ae736c290",
+  "evaluation_performance_accessed": false,
+  "entry_quote_verified": false
+}

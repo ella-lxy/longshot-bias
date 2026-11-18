@@ -1,0 +1,169 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{amsmath,booktabs,graphicx,caption,longtable}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\title{\vspace{-1cm}Technical Appendix\\Longshot Calibration and Trading Returns in Polymarket Temperature Markets}
+\author{Ella Li}
+\date{November 2026}
+\begin{document}
+\setcounter{page}{9}
+\maketitle
+\vspace{-1.6em}
+\noindent This appendix documents the supporting definitions and results for the accompanying paper. The analysis described here uses the unchanged historical sample, strategy rules, and aggregate results from the completed retrospective evaluation.
+
+\section*{A. Sample construction}
+The US Weather Underground sampling frame was restricted to Fahrenheit maximum-temperature questions with identifiable stations, date and timezone, mutually exclusive buckets, and a unique reported winner. The selected sample comprises 150 dates from December 2025 through August 2026, sampled within calendar-month strata and including the eligible cities on each selected date. These selection probabilities describe the planned date draw; they do not correct weather-source verification failures or missing historical trades.
+
+Of 1,271 attempted parent events, 931 pass independent retrospective verification. The failure categories are: observation-table and daily-summary values implying different winning buckets (328), inaccessible original-source pages (6), disagreement between the source-derived bucket and the reported platform outcome (4), and inadequate source coverage near the local-day boundary (2). The source rule is applied before checking the reported platform winner. The record does not establish which historical source revisions were public at the settlement cutoff.
+
+For generic Weather Underground daily-high rules, both the observation-table maximum and daily summary must imply the same winning bucket. For rules explicitly naming the Daily Observations table, that table defines the bucket. Therefore the 132 explicit-table events are not subject to the generic table/summary agreement requirement. The reduction in observed exclusions under those rules cannot be interpreted as improved data quality. Station IDs and source-rule versions must be retained when interpreting comparisons across cities and dates.
+
+\section*{B. Development candidates}
+The H1 exploration considered twelve combinations of price band and horizon. A candidate could be selected only when represented by at least 30 dates, 100 parents, three regions, five YES wins, and three distinct dates with a YES win. These are support restrictions, not a statistical power calculation. The economic index is the equal-parent mean of $(p-y)/(1-p)$ under a hypothetical complementary NO entry, not a trade-price backtest.
+
+\begin{table}[H]
+\centering
+\caption{Development comparisons for H1}
+\small
+\begin{tabular}{rllrrrrr}
+\toprule
+Hours & YES-price group & Decision & Contracts & Parents & Dates & Wins & Residual (pp) \\
+\midrule
+48 & Below 1\% & Insufficient support & 105 & 50 & 29 & 0 & $-0.462$ \\
+48 & 1--5\% & Insufficient support & 89 & 54 & 30 & 2 & $+0.462$ \\
+48 & 5--10\% & Insufficient support & 32 & 29 & 20 & 3 & $+1.218$ \\
+48 & Below 10\% & Insufficient support & 226 & 90 & 39 & 5 & $-0.381$ \\
+\midrule
+24 & Below 1\% & Insufficient wins & 232 & 103 & 50 & 1 & $-0.138$ \\
+24 & 1--5\% & Eligible, lower index & 159 & 103 & 50 & 5 & $-0.004$ \\
+24 & 5--10\% & Insufficient support & 77 & 67 & 41 & 3 & $-3.192$ \\
+24 & Below 10\% & \textbf{Selected} & 468 & 159 & 60 & 9 & $-1.037$ \\
+\midrule
+12 & Below 1\% & Insufficient wins & 267 & 126 & 53 & 0 & $-0.240$ \\
+12 & 1--5\% & Insufficient wins & 157 & 117 & 51 & 3 & $-0.068$ \\
+12 & 5--10\% & Insufficient parents & 81 & 73 & 42 & 9 & $+4.663$ \\
+12 & Below 10\% & Negative index & 505 & 183 & 63 & 12 & $+0.798$ \\
+\bottomrule
+\end{tabular}
+\caption*{\emph{Notes:} Residuals are the equal-parent mean of $y-p$. Negative means observed YES wins are less frequent than market prices imply. The 24-hour, 5--10\% group has the largest candidate economic index (3.412\%) but fails parent and winner support. The selected 24-hour, below-10\% group has index 1.104\%.}
+\end{table}
+
+\section*{C. Observation eligibility and missing prices}
+A qualifying checkpoint trade must have positive size, price between 0 and 1, and timestamp $t_i\in[t-1800,t)$, where $t$ is the designated checkpoint in seconds. The scan must demonstrate coverage through the beginning of the window. A tied latest-second price is used only when its observations agree. The same event-pagination bounds were used for development and evaluation; one development scan exceeded its bound and was excluded, while none of the 628 verified evaluation parent scans did.
+
+\begin{table}[H]
+\centering
+\caption{Development 24-hour parent price coverage}
+\begin{tabular}{lr}
+\toprule
+Coverage status & Parent events \\
+\midrule
+No usable recent YES price for any bucket & 55 \\
+Incomplete bucket-price vector, some observed longshots & 132 \\
+Incomplete vector, no observed longshot & 58 \\
+Complete bucket-price vector with observed longshots & 27 \\
+\midrule
+Total verified development parents & 272 \\
+\bottomrule
+\end{tabular}
+\caption*{\emph{Notes:} For a partial vector with no observed longshot, unobserved buckets could still qualify. The table is a data-coverage classification, not a classification of active versus inactive markets.}
+\end{table}
+
+The 27 complete-vector parents contribute 149 longshots and four winners, producing a $+0.948$ percentage-point calibration residual. The 132 partial-vector parents with observed longshots contribute 319 contracts and five winners, producing $-1.443$ points. Their parent-weighted combination is $-1.037$ points. Removing partial parents changes represented contracts and outcomes without revealing prices for missing buckets. Complete-vector support is also extremely sparse in evaluation: five validation parents and one replication parent yield complete entry-price vectors under the reported sensitivity.
+
+On the same 59 parents with observed longshots at all three horizons, equal-parent residuals are $+0.505$, $-1.739$, and $+0.322$ percentage points for 48, 24, and 12 hours respectively. This comparison holds parent identities fixed but permits membership of individual longshot buckets to change. No parent has complete price vectors at all three checkpoints.
+
+\section*{D. Portfolio construction and costs}
+For each selected H1 parent event, the simulation earmarks \$100 divided equally among observed qualifying contracts. An entry is simulated only when an independent, sufficiently recent NO-side trade price is available; missing entries leave the earmark in cash. H2 uses its corresponding observed YES-side trade price. All simulations assume fractional shares and enough available size at that historical print; neither is verified. Each strategy has a separate \$5,000 cap on outstanding principal. The release of capital uses the recorded platform closure time as a proxy, which does not independently verify actual settlement timing. No cap skip occurred in the evaluated proxy ledger.
+
+\begin{table}[H]
+\centering
+\caption{Principal and entry-price coverage}
+\begin{tabular}{llrrrr}
+\toprule
+Strategy & Period & Signals & Entry proxies & Principal & Gross PnL \\
+\midrule
+H1 & Validation & 322 & 179 & \$6,511.27 & $+\$49.92$ \\
+H1 & Replication & 188 & 102 & \$5,647.86 & $-\$88.77$ \\
+H2 & Validation & 15 & 15 & \$1,500.00 & $-\$820.18$ \\
+H2 & Replication & 20 & 20 & \$1,900.00 & $-\$485.06$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Assumed incremental costs, conditional ROI (\%)}
+\begin{tabular}{llrrrr}
+\toprule
+Strategy & Period & 0\textcent/share & 0.5\textcent/share & 1\textcent/share & 2\textcent/share \\
+\midrule
+H1 & Validation & $+0.77$ & $+0.25$ & $-0.26$ & $-1.30$ \\
+H1 & Replication & $-1.57$ & $-2.09$ & $-2.61$ & $-3.64$ \\
+H2 & Validation & $-54.68$ & $-57.16$ & $-59.65$ & $-64.61$ \\
+H2 & Replication & $-25.53$ & $-28.79$ & $-32.06$ & $-38.59$ \\
+\bottomrule
+\end{tabular}
+\caption*{\emph{Notes:} Charges are fixed cents per share, not estimated historical exchange fees. The selected H1 validation result breaks even at an extra 0.743 cents per share under these simulation conventions.}
+\end{table}
+
+For an observed qualifying set $L_e$, the equal-parent calibration residual is $R_E=E^{-1}\sum_e n_e^{-1}\sum_i(y_{ei}-p_{ei})$. The economic selection index is $S_E=E^{-1}\sum_e n_e^{-1}\sum_i(p_{ei}-y_{ei})/(1-p_{ei})$. It equals the return on equal dollar allocations across parents and equal allocations within each parent only if NO entries cost exactly $1-p$, all earmarks are purchased, and costs/caps are absent. The actual portfolio ROI instead equals $\sum_i c_i(z_i-a_i)/a_i\big/\sum_i c_i$ and changes when any of these assumptions fail.
+
+\section*{E. Uncertainty and robustness}
+The reported 95\% intervals use 5,000 calendar-block bootstrap draws, with two consecutive days per block as the primary choice and seven-day blocks as a sensitivity. Resampling retains all contracts and cities tied to an event date, including repeated draws. The interval is calculated on the observed price-covered ledger, without imputing missing entries or rerunning strategy selection. It cannot account for unknown executable prices or nonrandom missingness.
+
+\begin{table}[H]
+\centering
+\caption{Two-day bootstrap 95\% intervals (gross ROI, \%)}
+\begin{tabular}{llrr}
+\toprule
+Strategy & Period & Lower & Upper \\
+\midrule
+H1 & Validation & $-2.31$ & $+2.84$ \\
+H1 & Replication & $-6.93$ & $+3.16$ \\
+H2 & Validation & $-100.00$ & $+7.35$ \\
+H2 & Replication & $-100.00$ & $+113.43$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+H1 replication changes from negative to slightly positive when San Francisco or August 10 is left out. H2 replication remains negative under every one-date omission, but becomes positive when NYC is excluded. These observations show sensitivity to rare resolved outcomes, not independently validated sub-strategies. H2 could find only one comparable same-date/same-city non-crossing contract within a 0.02 current-price distance in each evaluation period; the matched comparison cannot isolate a crossing effect.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\linewidth]{figures/h2_returns.pdf}
+\caption{H2 conditional gross returns, with two-calendar-day-block 95\% intervals. The wide intervals reflect the small number of signals and rare YES winners.}
+\end{figure}
+
+\section*{F. Two observed contracts, one weather event}
+Both contracts below belong to the New York City event on December 4, 2025. The prices are recorded historical prints preceding the 24-hour checkpoint, not executable after-signal asks. A \$10 hypothetical investment is used for clarity rather than the main strategy's \$100 parent allocation.
+
+\begin{table}[H]
+\centering
+\caption{Illustrative NO purchases from one parent event}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Temperature bucket & YES price & YES won? & NO price & Shares & Settlement payout & PnL \\
+\midrule
+35--36$^\circ$F & \$0.001 & No & \$0.999 & 10.0100 & \$10.0100 & $+\$0.0100$ \\
+43--44$^\circ$F & \$0.015 & Yes & \$0.985 & 10.1523 & \$0 & $-\$10.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A low-priced YES contract usually loses; buying NO against it then produces a small gain relative to the capital committed. If the YES contract unexpectedly wins, the NO position loses its entire stake. At 0.10\% per win, roughly one thousand such small profits would be needed to offset one complete loss, before any costs. This payoff asymmetry is why high NO win rates do not imply positive returns.
+
+\section*{G. Alternative calibration unit}
+With mutually exclusive buckets, an alternative event-level residual is
+\begin{equation*}
+ M_e=\mathbf{1}\{\text{the winning bucket is in }L_e\}-\sum_{i\in L_e}p_{ei}=n_eR_e.
+\end{equation*}
+This measures the entire probability-mass error of the selected set rather than the average error per selected bucket. Because $n_e$ varies by event and with missing prices, averaging $M_e$ across parents is not equivalent to the primary statistic. A reliable multi-bucket probability-mass estimate also requires sufficiently aligned price observations. Only 27 development, five validation, and one replication parent have complete price vectors at the relevant 24-hour checkpoint; those vectors may themselves contain pre-checkpoint trades at different times. For these reasons, the alternative is discussed as an estimand and was not used to change either strategy or generate additional post-evaluation claims.
+\end{document}

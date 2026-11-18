@@ -1,0 +1,2 @@
+# Optional paper rebuild; a TeX installation with pdflatex is also required.
+pypdf>=4,<7

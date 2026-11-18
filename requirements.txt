@@ -1,0 +1,6 @@
+# Core analysis and offline reproduction; tested with Python 3.12.
+pandas>=2.0,<3.0
+numpy>=1.26,<3.0
+requests>=2.31,<3.0
+matplotlib>=3.8,<4.0
+tzdata>=2024.1

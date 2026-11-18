@@ -1,0 +1,9 @@
+partition,strategy,omitted_type,minimum_ROI_percent,maximum_ROI_percent
+retrospective_replication,H1,city,-2.8384368044714,0.15299215297695
+retrospective_replication,H1,event_date,-1.9421209352059,0.33348291623268
+retrospective_replication,H2,city,-76.94788805479594,8.841385770282539
+retrospective_replication,H2,event_date,-76.94788805479594,-11.56637406164543
+retrospective_validation,H1,city,0.40684321269392,2.27030410779153
+retrospective_validation,H1,event_date,0.60482540440884,2.19046724700156
+retrospective_validation,H2,city,-71.01582592933381,-47.70578723468496
+retrospective_validation,H2,event_date,-73.08612407723854,-47.70578723468496
