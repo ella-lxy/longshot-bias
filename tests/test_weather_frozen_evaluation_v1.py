@@ -1,5 +1,8 @@
 """Independent examples for frozen signals, portfolio accounting and audit invariants."""
-import sys,unittest,json,hashlib
+import sys
+import unittest
+import json
+import hashlib
 from pathlib import Path
 import pandas as pd
 import numpy as np

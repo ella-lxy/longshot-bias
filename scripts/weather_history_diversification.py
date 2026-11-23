@@ -1,16 +1,15 @@
 """Bounded historical-source and price-estimand feasibility; no strategies."""
 import argparse
-import hashlib
 import json
 import re
 from datetime import date,datetime,time,timedelta
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
-from urllib.parse import urlparse,parse_qs,urlencode
+from urllib.parse import urlparse,parse_qs
 import numpy as np
 import pandas as pd
-from weather_common import ROOT,read_json,write_json,request_file,array,utc,iso,sha256
-from weather_v3_catalog import source_from_rules,station
+from weather_common import ROOT,read_json,write_json,request_file,array,utc,sha256
+from weather_v3_catalog import source_from_rules
 from weather_extract import parse_bucket,exhaustive_buckets
 
 OUT=ROOT/'reports/weather_historical_diversification_v1'
@@ -428,7 +427,6 @@ def write_reports(f,potential,verification,summary,diffs,obs,vectors):
     feasibility=[]
     for regime in ['WeatherUnderground_daily','NOAA_hourly_Temp_table_F']:
         group=[r for r in verification if r['regime']==regime];passed={r['event_id'] for r in group if r['externally_verified']}
-        complete=summary[summary.source_regime.eq(regime)]
         vector_ids={method:set(vectors.loc[vectors.event_id.isin({r['event_id'] for r in group})&vectors.method.eq(method)&vectors.complete,'event_id']) for method in ['5m_strict','30m_strict','3h_aggregate_lag_feature']}
         feasibility.append(dict(source=regime,examined=len(group),verified=len(passed),full_5m_any_h=len(vector_ids['5m_strict']),full_30m_any_h=len(vector_ids['30m_strict']),full_3h_lag_any_h=len(vector_ids['3h_aggregate_lag_feature']),verified_and_full_3h_any_h=len(passed&vector_ids['3h_aggregate_lag_feature'])))
     feasible=pd.DataFrame(feasibility);feasible.to_csv(OUT/'source_regime_feasibility.csv',index=False)

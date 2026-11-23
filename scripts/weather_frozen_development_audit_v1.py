@@ -1,5 +1,4 @@
 """Focused audit, completed before opening evaluation trade data."""
-import hashlib
 from datetime import datetime, timezone
 import pandas as pd
 from weather_common import ROOT,read_json,write_json,sha256
@@ -24,7 +23,7 @@ def main():
     c=pd.read_csv(OLD/'H1_development_candidates.csv');c=c[c.weighting.eq('equal_parent')].copy()
     gates={'dates':30,'parents':100,'regions':3,'winning_YES_contracts':5,'winner_dates':3}
     c['failed_gates']=c.apply(lambda r:'; '.join(f'{k} {int(r[k])} < {v}' for k,v in gates.items() if r[k]<v),axis=1)
-    selected_index=float(c.loc[c.candidate_id.eq(freeze['selected_candidate']),'economic_index'].iloc[0])
+    assert (c.candidate_id == freeze['selected_candidate']).sum() == 1
     c['selection_reason']=c.apply(lambda r:'selected: highest positive supported index' if r.candidate_id==freeze['selected_candidate'] else 'ineligible: '+r.failed_gates if r.failed_gates else 'eligible but nonpositive economic index' if r.economic_index<=0 else 'eligible, lower economic index than selected candidate',axis=1)
     c.to_csv(OUT/'candidate_selection_audit.csv',index=False)
     x=pd.read_csv(INPUT/'development_trade_observations.csv',dtype={'event_id':str,'market_id':str,'token_id':str})

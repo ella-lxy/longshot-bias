@@ -1,5 +1,4 @@
 """Offline traceability and accounting checks, independent of result generation."""
-import math
 import pandas as pd
 from weather_common import ROOT,read_json,write_json,sha256
 from weather_frozen_development_audit_v1 import OUT,DATA,OLD,INPUT

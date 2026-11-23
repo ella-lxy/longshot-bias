@@ -1,9 +1,8 @@
 """Frozen-protocol WU expansion. Source QC only; never evaluates holdout returns."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import datetime, timezone
 from functools import lru_cache
-from zoneinfo import ZoneInfo
 import pandas as pd
 import weather_history_diversification as legacy
 from weather_common import ROOT, read_json, write_json, sha256

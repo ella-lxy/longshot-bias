@@ -1,5 +1,8 @@
 """Tests of the research boundary, no-lookahead rule and fixed selection grid."""
-import sys,unittest,json,hashlib
+import sys
+import unittest
+import json
+import hashlib
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))

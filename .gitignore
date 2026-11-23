@@ -94,3 +94,8 @@
 *.key
 /.venv/
 /tmp/
+
+!/pyproject.toml
+!/.github/
+!/.github/workflows/
+!/.github/workflows/lint.yml

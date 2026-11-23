@@ -3,7 +3,6 @@
 This requires non-public archived inputs. It does not collect data, reselect H1,
 change H2, or repeat external weather verification. Outputs go only under tmp/.
 """
-from pathlib import Path
 import shutil
 import pandas as pd
 import weather_frozen_evaluation_analysis_v1 as analysis
